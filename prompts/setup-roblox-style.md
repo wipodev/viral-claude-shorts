@@ -5,7 +5,7 @@ The only thing you install yourself is Claude Code. Open Claude Code in an empty
 ---
 
 ```text
-I want to set up the Roblox-style (Blender) look of the project https://github.com/hans1801/viral-claude-shorts on my computer (it turns the audio of a script into an animated short). I'm a beginner: do everything yourself and explain each step in one plain line, no jargon.
+I want to set up the Roblox-style (Blender) look of the project https://github.com/wipodev/viral-claude-shorts on my computer (it turns the audio of a script into an animated short). I'm a beginner: do everything yourself and explain each step in one plain line, no jargon.
 
 1. Check which system I'm on (macOS, Windows or Linux).
 2. Check for Git, Node.js 22.18 or later, ffmpeg, Blender 4.2 or later and Python 3.10 to 3.14 (3.12 is the safest; newer ones, like 3.15, can't install the transcription yet). Install whatever is missing (or update Node if it's older):
@@ -15,8 +15,8 @@ I want to set up the Roblox-style (Blender) look of the project https://github.c
    Then check the versions again. If something you just installed doesn't show up, look for it in its install path before asking me to restart anything. If I already have Blender open, leave it alone: the project uses its own, in the background.
 3. Get the project, so that every new chat I open in this same folder already knows it:
    - if this folder is the project already (or has it inside), run `git pull` there so `styles/roblox-style` is there;
-   - if this folder is empty (hidden files like `.DS_Store` or `.claude` don't count), download the project directly into it, without a subfolder: `git init`, `git remote add origin https://github.com/hans1801/viral-claude-shorts.git`, `git fetch origin` and `git checkout -B main origin/main`;
-   - if it has other files of mine, don't mix them: use `git clone https://github.com/hans1801/viral-claude-shorts.git`, work inside `viral-claude-shorts`, and tell me in the summary that my new chats have to be opened in that subfolder.
+   - if this folder is empty (hidden files like `.DS_Store` or `.claude` don't count), download the project directly into it, without a subfolder: `git init`, `git remote add origin https://github.com/wipodev/viral-claude-shorts.git`, `git fetch origin` and `git checkout -B main origin/main`;
+   - if it has other files of mine, don't mix them: use `git clone https://github.com/wipodev/viral-claude-shorts.git`, work inside `viral-claude-shorts`, and tell me in the summary that my new chats have to be opened in that subfolder.
 4. Install the dependencies without bumping versions (they're pinned on purpose):
    - transcription: a `.venv` environment at the root with `faster-whisper`, made with a Python from 3.10 to 3.14: `python3 -m venv .venv` if `python3 --version` is in that range, otherwise `python3.12 -m venv .venv` (on Windows `py -3.12 -m venv .venv`); then its `pip install faster-whisper`;
    - TypeScript checks: `npm install` at the root. The style itself has nothing else to install.
