@@ -6,18 +6,14 @@ It's all code and it renders locally: no paid templates, no stock footage, nothi
 
 ## Styles
 
-| style | framework | good for |
-|---|---|---|
-| [Flat 2D](styles/flat2d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP) | flat, saturated vector: science, fun facts, explainers |
-| [3D](styles/3d/USAGE.md) | [HyperFrames](https://github.com/heygen-com/hyperframes) + [Three.js](https://threejs.org) | low-poly with textured heroes (fur, wood, soil): physics, machines, vehicles, animals, "how it works" with volume |
-| [2.5D cartoon](styles/2.5d_cartoon/USAGE.md) | the 3D engine + [postprocessing](https://github.com/pmndrs/postprocessing) | 2.5D: flat drawn characters in a painted 3D world, ink lines, day or golden hour, lens blur: stories with people (history, everyday situations, anecdotes) |
-| [Roblox-style](styles/roblox-style/USAGE.md) | [Blender](https://www.blender.org) in the background | toy-block characters in a colorful 3D town, a camera that shows the whole body and the place, one word at a time: stories in first person, jokes, mysteries |
+| style                                        | framework                                                                                  | good for                                                                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Flat 2D](styles/flat2d/USAGE.md)            | [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + SVG + GSAP)               | flat, saturated vector: science, fun facts, explainers                                                                                                      |
+| [3D](styles/3d/USAGE.md)                     | [HyperFrames](https://github.com/heygen-com/hyperframes) + [Three.js](https://threejs.org) | low-poly with textured heroes (fur, wood, soil): physics, machines, vehicles, animals, "how it works" with volume                                           |
+| [2.5D cartoon](styles/2.5d_cartoon/USAGE.md) | the 3D engine + [postprocessing](https://github.com/pmndrs/postprocessing)                 | 2.5D: flat drawn characters in a painted 3D world, ink lines, day or golden hour, lens blur: stories with people (history, everyday situations, anecdotes)  |
+| [Roblox-style](styles/roblox-style/USAGE.md) | [Blender](https://www.blender.org) in the background                                       | toy-block characters in a colorful 3D town, a camera that shows the whole body and the place, one word at a time: stories in first person, jokes, mysteries |
 
 More styles are coming.
-
-## Channel kit (in Spanish)
-
-[`kit-canal/`](kit-canal/README.md) has the 7 Claude Code agents, the script-writing skill and the rules I use to run a shorts channel, ready to adapt to your niche. It also includes the [results of my first 124 reels](https://hans1801.github.io/viral-claude-shorts/kit-canal/datos/), the ones almost nobody watched too. It's optional: the generator works without it.
 
 ## How it works
 
@@ -35,6 +31,7 @@ audio (+ assets, notes) + style
 ```
 
 The contract is `scenes.json`: a list of scenes that point at **words** in the audio (not at seconds). The style turns that file into animation:
+
 - its **library** ships generic scenes per type (question, object, process, comparison, stat, map, asset, closing);
 - the AI builds each video's **world** first (`videos/<topic>/world.ts`, `world3d.ts` in 3D, `world-cartoon.ts` in cartoon: its characters with their states, sets and camera shots) and tests it on its own with `core/world.ts`;
 - then each scene's **visuals** (`videos/<topic>/visuals.ts`, `visuals3d.ts` in 3D, `visuals-cartoon.ts` in cartoon) only assemble that world over the audio's timing.
@@ -46,6 +43,7 @@ On top sits a **titles layer**: a label, a title whose key word gets highlighted
 You install just one thing by hand: Claude Code. Everything else (Git, Node, ffmpeg, Python, the project and its dependencies) Claude installs for you.
 
 **1. Install Claude Code.** You need a Claude account (Pro or Max plan). Pick one:
+
 - **Desktop app:** download it from [claude.ai/download](https://claude.ai/download) and open the **Code** tab.
 - **Terminal:** on macOS or Linux paste `curl -fsSL https://claude.ai/install.sh | bash`. On Windows follow [the official guide](https://docs.claude.com/en/docs/claude-code/setup). Then type `claude`.
 
@@ -53,7 +51,7 @@ You install just one thing by hand: Claude Code. Everything else (Git, Node, ffm
 
 **3. Paste the setup prompt** of the style you want: copy the block in [prompts/setup-flat2d.md](prompts/setup-flat2d.md), [prompts/setup-3d.md](prompts/setup-3d.md), [prompts/setup-2.5d_cartoon.md](prompts/setup-2.5d_cartoon.md) or [prompts/setup-roblox-style.md](prompts/setup-roblox-style.md) (this one also installs Blender) and send it. Claude installs whatever is missing, downloads the project and makes you a basic test animation (no voice). It opens in a preview in your browser (http://localhost:3002 for Flat 2D, http://localhost:3003 for 3D, http://localhost:3004 for cartoon, or the one it tells you if that port is busy); in Roblox-style, the video opens in your player. When it plays, you're ready. It ends with a summary of what it did and how to get familiar with the project. If at some point it needs your computer's password, it tells you what to paste and where.
 
-**4. Make your video**: open a new chat in Claude Code in the project's folder (the one with `CLAUDE.md`), one chat per video, drag the script's audio in and say what you want, for example *"anima este audio, la idea es explicar por qué el pan se pone duro"* (add *"en 3D"*, *"en 2.5D"* or *"tipo Roblox"* for those styles). The project's `CLAUDE.md` tells Claude the whole process, and it does it in one go: it designs an art plan (every object, set and camera move), checks a storyboard itself and delivers `videos/<topic>/final.mp4` with the preview link and the storyboard, so you can ask for changes by panel number. No script for a Roblox-style video? Ask *"quiero una animación tipo Roblox, dame ideas para el guion"*: Claude knows the formula of these stories ([SCRIPT.md](styles/roblox-style/SCRIPT.md)). There you first get a draft in low quality with the number of each scene in the corner, and the final, without numbers, is made when you approve it. Want more control (assets, colors, specific scenes)? Use the template in [prompts/production.md](prompts/production.md).
+**4. Make your video**: open a new chat in Claude Code in the project's folder (the one with `CLAUDE.md`), one chat per video, drag the script's audio in and say what you want, for example _"anima este audio, la idea es explicar por qué el pan se pone duro"_ (add _"en 3D"_, _"en 2.5D"_ or _"tipo Roblox"_ for those styles). The project's `CLAUDE.md` tells Claude the whole process, and it does it in one go: it designs an art plan (every object, set and camera move), checks a storyboard itself and delivers `videos/<topic>/final.mp4` with the preview link and the storyboard, so you can ask for changes by panel number. No script for a Roblox-style video? Ask _"quiero una animación tipo Roblox, dame ideas para el guion"_: Claude knows the formula of these stories ([SCRIPT.md](styles/roblox-style/SCRIPT.md)). There you first get a draft in low quality with the number of each scene in the corner, and the final, without numbers, is made when you approve it. Want more control (assets, colors, specific scenes)? Use the template in [prompts/production.md](prompts/production.md).
 
 <details>
 <summary>Doing it by hand, without Claude Code</summary>
@@ -105,6 +103,7 @@ No recorded audio? `node core/voice.ts videos/my-topic` generates it from `scrip
 </details>
 
 **Two rules that make it feel smooth:**
+
 - **Cuts land in the pauses.** Short connectors stay as the tail of the previous scene.
 - **No animation is left half done.** The validator rejects keys closer than 0.7 s to the cut, and the title highlight never starts that late.
 
@@ -126,16 +125,16 @@ CLAUDE.md        what Claude reads in every chat here: a short request with an a
 
 Libraries and tools the project uses. npm and pip install them separately (they don't ship inside the repo).
 
-| what | for |
-|---|---|
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | frame-by-frame rendering of the page |
-| [GSAP](https://gsap.com) | the animation timeline (the 2D art and the titles) |
-| [Three.js](https://threejs.org) | the 3D scenes |
-| [Blender](https://www.blender.org) | the Roblox-style look |
-| [Lilita One](https://fonts.google.com/specimen/Lilita+One) | the captions of the Roblox-style look (it does ship in the repo, with its OFL license) |
-| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | transcribes the audio with every word's timing |
-| [ffmpeg](https://ffmpeg.org) | encodes the video and mixes the audio |
-| [TypeScript](https://www.typescriptlang.org) | types for the whole project (`npm run typecheck`) |
-| [esbuild](https://esbuild.github.io) | strips the types from the files that run in the browser |
+| what                                                        | for                                                                                    |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [HyperFrames](https://github.com/heygen-com/hyperframes)    | frame-by-frame rendering of the page                                                   |
+| [GSAP](https://gsap.com)                                    | the animation timeline (the 2D art and the titles)                                     |
+| [Three.js](https://threejs.org)                             | the 3D scenes                                                                          |
+| [Blender](https://www.blender.org)                          | the Roblox-style look                                                                  |
+| [Lilita One](https://fonts.google.com/specimen/Lilita+One)  | the captions of the Roblox-style look (it does ship in the repo, with its OFL license) |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | transcribes the audio with every word's timing                                         |
+| [ffmpeg](https://ffmpeg.org)                                | encodes the video and mixes the audio                                                  |
+| [TypeScript](https://www.typescriptlang.org)                | types for the whole project (`npm run typecheck`)                                      |
+| [esbuild](https://esbuild.github.io)                        | strips the types from the files that run in the browser                                |
 
 Roblox is a trademark of Roblox Corporation. This project isn't affiliated with, sponsored or endorsed by Roblox: "Roblox-style" only describes the look, and its characters are original.
