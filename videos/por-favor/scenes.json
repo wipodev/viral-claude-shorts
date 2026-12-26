@@ -1,0 +1,289 @@
+{
+ "style": "roblox-style",
+ "fps": 24,
+ "format": "9:16",
+ "notes": "Audio del usuario. Musica: su sonido de fondo (own-music.mp3).",
+ "scenes": [
+  {
+   "id": "prohibido",
+   "from": 0,
+   "type": "object",
+   "title": "Prohibido decir por favor",
+   "highlight": "prohibido",
+   "visual": "calle: Leo llega al aviso y se asusta",
+   "keys": [
+    {
+     "id": "ve",
+     "at": 4,
+     "t": 0.88
+    }
+   ],
+   "t0": 0,
+   "t1": 2.34
+  },
+  {
+   "id": "gritan",
+   "from": 8,
+   "type": "object",
+   "title": "La gente se grita",
+   "highlight": "grita",
+   "visual": "calle: Lola y Gus se gritan; Rosa da ordenes a Teo",
+   "keys": [],
+   "t0": 2.34,
+   "t1": 4.04
+  },
+  {
+   "id": "escuela",
+   "from": 14,
+   "type": "object",
+   "title": "Clases de mala educación",
+   "highlight": "mala",
+   "visual": "salon: la profe manda y los ninos gritan",
+   "keys": [
+    {
+     "id": "mala",
+     "at": 20,
+     "t": 5.22
+    }
+   ],
+   "t0": 4.04,
+   "t1": 6.38
+  },
+  {
+   "id": "pide",
+   "from": 25,
+   "type": "question",
+   "title": "¿Me da un vaso de agua, por favor?",
+   "highlight": "favor",
+   "visual": "restaurante: Leo entra y pide agua al mesero",
+   "keys": [
+    {
+     "id": "pide",
+     "at": 35,
+     "t": 8.96
+    }
+   ],
+   "t0": 6.38,
+   "t1": 10.41
+  },
+  {
+   "id": "caos",
+   "from": 43,
+   "type": "object",
+   "title": "El mesero tiró los platos",
+   "highlight": "platos",
+   "visual": "restaurante: platos al piso, arroz quemado, clientes mirando",
+   "keys": [
+    {
+     "id": "tira",
+     "at": 45,
+     "t": 11.08
+    },
+    {
+     "id": "quema",
+     "at": 52,
+     "t": 12.84
+    },
+    {
+     "id": "miran",
+     "at": 57,
+     "t": 13.9
+    }
+   ],
+   "t0": 10.41,
+   "t1": 15.36
+  },
+  {
+   "id": "nube",
+   "from": 62,
+   "type": "object",
+   "title": "Una nube me seguía",
+   "highlight": "nube",
+   "visual": "calle: la nube con una trompetilla asomada sigue a Leo",
+   "keys": [
+    {
+     "id": "nube",
+     "at": 66,
+     "t": 16.58
+    }
+   ],
+   "t0": 15.36,
+   "t1": 18.54
+  },
+  {
+   "id": "absurdo",
+   "from": 73,
+   "type": "object",
+   "title": "Cualquier cosa absurda",
+   "highlight": "absurda",
+   "visual": "calle: pato gigante, corona y lluvia de patos",
+   "keys": [
+    {
+     "id": "pato",
+     "at": 74,
+     "t": 19.22
+    },
+    {
+     "id": "corona",
+     "at": 76,
+     "t": 19.98
+    }
+   ],
+   "t0": 18.54,
+   "t1": 21.3
+  },
+  {
+   "id": "hielo",
+   "from": 81,
+   "type": "object",
+   "title": "Un bloque de hielo",
+   "highlight": "hielo",
+   "visual": "calle: Leo tiene calor y le cae hielo en la cabeza",
+   "keys": [
+    {
+     "id": "calor",
+     "at": 84,
+     "t": 22.14
+    },
+    {
+     "id": "golpe",
+     "at": 92,
+     "t": 23.88
+    }
+   ],
+   "t0": 21.3,
+   "t1": 24.69
+  },
+  {
+   "id": "genio",
+   "from": 96,
+   "type": "object",
+   "title": "Existe un genio viejo",
+   "highlight": "genio",
+   "visual": "calle: Leo piensa; el genio sale de la nube y no oye",
+   "keys": [
+    {
+     "id": "sale",
+     "at": 107,
+     "t": 27.54
+    },
+    {
+     "id": "sordo",
+     "at": 111,
+     "t": 28.56
+    }
+   ],
+   "t0": 24.69,
+   "t1": 29.92
+  },
+  {
+   "id": "despierta",
+   "from": 116,
+   "type": "object",
+   "title": "La palabra lo despierta",
+   "highlight": "despierta",
+   "visual": "calle: genio dormido; POR FAVOR lo despierta y hace magia",
+   "keys": [
+    {
+     "id": "palabra",
+     "at": 119,
+     "t": 30.54
+    },
+    {
+     "id": "despierta",
+     "at": 125,
+     "t": 31.86
+    }
+   ],
+   "t0": 29.92,
+   "t1": 33.48
+  },
+  {
+   "id": "piedra",
+   "from": 129,
+   "type": "object",
+   "title": "Lo convirtió en piedra",
+   "highlight": "piedra",
+   "visual": "atardecer: el vecino pide no trabajar y se vuelve piedra",
+   "keys": [
+    {
+     "id": "pide",
+     "at": 136,
+     "t": 35.12
+    },
+    {
+     "id": "piedra",
+     "at": 142,
+     "t": 36.5
+    }
+   ],
+   "t0": 33.48,
+   "t1": 37.54
+  },
+  {
+   "id": "peligro",
+   "from": 145,
+   "type": "object",
+   "title": "Prohibió la palabra",
+   "highlight": "prohibió",
+   "visual": "calle: ponen el aviso junto a la estatua",
+   "keys": [
+    {
+     "id": "aviso",
+     "at": 149,
+     "t": 38.56
+    },
+    {
+     "id": "peligro",
+     "at": 154,
+     "t": 39.96
+    }
+   ],
+   "t0": 37.54,
+   "t1": 40.8
+  },
+  {
+   "id": "deseo",
+   "from": 156,
+   "type": "object",
+   "title": "Que deje de ser un genio",
+   "highlight": "genio",
+   "visual": "atardecer: Leo le suplica al genio, que oye a medias",
+   "keys": [
+    {
+     "id": "pide",
+     "at": 163,
+     "t": 42.12
+    }
+   ],
+   "t0": 40.8,
+   "t1": 43.4
+  },
+  {
+   "id": "tonto",
+   "from": 170,
+   "type": "closing",
+   "title": "Un genio tonto",
+   "highlight": "tonto",
+   "visual": "atardecer: el genio se vuelve tonto, llueven patos y Leo se tapa la cara",
+   "keys": [
+    {
+     "id": "cambia",
+     "at": 174,
+     "t": 44.18
+    },
+    {
+     "id": "tonto",
+     "at": 177,
+     "t": 44.9
+    }
+   ],
+   "t0": 43.4,
+   "t1": 46.211
+  }
+ ],
+ "duration": 46.211,
+ "music": {
+  "volume": 3
+ }
+}

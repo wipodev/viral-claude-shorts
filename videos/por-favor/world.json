@@ -1,0 +1,23 @@
+{
+ "style": "roblox-style",
+ "fps": 24,
+ "shots": [
+  {
+   "id": "test-sirius",
+   "title": "Sirius",
+   "duration": 7,
+   "snap": [
+    0.5,
+    1.6,
+    2.6,
+    3.6,
+    4.4,
+    4.9,
+    5.4,
+    5.9,
+    6.4,
+    6.9
+   ]
+  }
+ ]
+}
