@@ -239,9 +239,20 @@ class World:
             nxt = groups[i + 1]['t0'] if i + 1 < len(groups) else 99
             rig = empty('caption', self.cam_o)
             face = text(g['text'], hot if g['hot'] else white, rig, rot=(0, 0, 0), size=1.0)
-            edge = text(g['text'], dark, rig, (0, -0.035, -0.0004), (0, 0, 0), 1.0, outline=0.062)
+            # the outline: the same letters moved around in a circle, behind. (Fattening the curve breaks letters like r and i)
+            edges = []
+            for k in range(20):
+                q = 2 * math.pi * k / 20
+                e = face.copy()
+                e.data = face.data if k == 0 else edges[0].data
+                if k == 0:
+                    e.data = face.data.copy()
+                    e.data.materials[0] = dark
+                bpy.context.scene.collection.objects.link(e)
+                e.location = (0.066 * math.cos(q), 0.066 * math.sin(q) - 0.022, -0.0004)
+                edges.append(e)
             bpy.context.view_layer.update()
-            for o in (face, edge):
+            for o in (face, *edges):
                 o.visible_shadow = False
                 o.visible_diffuse = o.visible_glossy = False
             width = max(0.2, face.dimensions.x)

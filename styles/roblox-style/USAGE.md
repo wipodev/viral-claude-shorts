@@ -59,7 +59,9 @@ def jump(w):
 - **Angles** are degrees. `yaw` 0 looks at the camera, 90 to the right of the frame, -90 to the left, 180 away.
 
 ### People
-`w.actor(who, at, yaw, face)`: `nico`, `lola`, `beto`, `rosa`, `teo`, `maya`, `gus`, `ines`. With `at=(x, y, height)` it stands on something.
+**The main character of every story is `sirius`** (the narrator, the user's own character: brown hair with a yellow streak, red suit, black gloves and boots). Use him as he is, unless the user asks for somebody else; never put his red suit on another character.
+
+`w.actor(who, at, yaw, face)`: `sirius`, `nico`, `lola`, `beto`, `rosa`, `teo`, `maya`, `gus`, `ines`. With `at=(x, y, height)` it stands on something.
 
 | order | what it does |
 |---|---|
@@ -67,7 +69,7 @@ def jump(w):
 | `run(to, t, dur, panic=False)` | runs; `panic` puts the arms up |
 | `turn(yaw, t)`, `turn_to(other, t)` | turns the body |
 | `look(side, up, t)` | head and eyes, from -1 to 1 |
-| `face(name, t)` | `calm happy laugh sly surprise scared worried sad angry bored sleepy` |
+| `face(name, t)` | `calm happy laugh sly surprise scared worried sad angry bored sleepy excited proud wink cheeky shy pleading crying nervous confused disgusted furious evil whistle` |
 | `talk(t0, t1)`, `blink(t, dur)`, `stare(t0, t1)` | moves the mouth, closes the eyes, doesn't blink |
 | `jump(t, high, times)`, `fall(t, side)`, `sit(t, dur, high)` | whole body |
 | `wave point scare cheer shrug think facepalm` | `(t, dur)`; `point` also takes `yaw` and `up` |
@@ -82,6 +84,7 @@ character('postman', skin='#e8ad84', hair=('flat', '#4a3328'), top=('jacket', '#
 - **hair:** `messy spikes curls bob long bun puffs flat sides none`
 - **top:** `hoodie stripes overall suit apron dress vest jacket tee`
 - **extra:** `glasses mustache beard tophat beanie cap sash backpack`, or your own with `@extra('name')`
+- **face:** the eyes are solid black ovals. `glossy=True` gives them a shine, `freckles=True` adds freckles (`teo` has them, `maya` has both), `lashes=True` lashes, and `whites=True` brings back the round white eyes with a pupil in the wide-open and half-shut faces. To see every face in one image: `contact_faces.py`
 
 **A creature** (a monster, a giant, an animal on two legs) is a character whose `@extra` takes the block body away and builds another one on the same joints, so it walks, points and holds things like everybody:
 ```python

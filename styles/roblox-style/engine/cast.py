@@ -25,29 +25,48 @@ def character(name, **spec):
     return name
 
 
-# the town's people. The hero first
+# the hero of the user's stories: the narrator is always him, unless they ask for somebody else
+character('sirius', skin='#e2b78a', hair=('shaggy', '#4b352c'), top=('racer', '#d90f0f', '#8b8b8b'), legs='#d90f0f', shoes='#0e0e11',
+          brows='#33231d', extra=['sirius'])
+# the town's people
 character('nico', skin='#dc9f72', hair=('messy', '#3b2318'), top=('hoodie', '#f2801c', '#fff1cf'), legs='#2f5288', shoes='#e2453c')
 character('lola', skin='#f6cda8', hair=('bob', '#7d3fc0'), top=('overall', '#fbf3e2', '#e0446c'), legs='#e0446c', shoes='#4a2d6b', lashes=True)
 character('beto', skin='#f0c096', hair=('sides', '#b9b4ae'), top=('suit', '#26332f', '#f6efe0'), legs='#26332f', shoes='#17120f', extra=['tophat', 'mustache', 'sash'])
 character('rosa', skin='#a9683f', hair=('bun', '#8d8580'), top=('apron', '#3fa3b8', '#fffaf0'), legs='#37606e', shoes='#c6533d', lashes=True)
-character('teo', skin='#f8d5b2', hair=('spikes', '#d9622b'), top=('stripes', '#2f9a50', '#eaf6d8'), legs='#5b4a3a', shoes='#2f3640', extra=['glasses'], height=0.86)
-character('maya', skin='#7c4a2f', hair=('puffs', '#20161a'), top=('dress', '#ffc928', '#ff7a59'), legs='#7c4a2f', shoes='#ff7a59', lashes=True, height=0.82)
+character('teo', skin='#f8d5b2', hair=('spikes', '#d9622b'), top=('stripes', '#2f9a50', '#eaf6d8'), legs='#5b4a3a', shoes='#2f3640', extra=['glasses'], freckles=True, height=0.86)
+character('maya', skin='#7c4a2f', hair=('puffs', '#20161a'), top=('dress', '#ffc928', '#ff7a59'), legs='#7c4a2f', shoes='#ff7a59', lashes=True, freckles=True, glossy=True, height=0.82)
 character('gus', skin='#e8b48c', hair=('flat', '#5c3b28'), top=('vest', '#c9d8e4', '#b0372f'), legs='#46505c', shoes='#6b4226', extra=['beard', 'beanie'], height=1.05)
 character('ines', skin='#f5c9a0', hair=('long', '#e0ab45'), top=('jacket', '#f7f2ea', '#2f62c9'), legs='#2c3350', shoes='#d94f4f', lashes=True)
 
 FACES = {
-    # eyes: dot, round, half, shut or joy; pupil: its size; brow: (height, tilt; + = angry, - = worried) or None; mouth: one of the mouths
-    'calm':     dict(eyes='dot', mouth='smile'),
-    'happy':    dict(eyes='dot', mouth='grin'),
-    'laugh':    dict(eyes='joy', mouth='grin'),
-    'sly':      dict(eyes='half', pupil=1.0, brow=(-0.012, 10), mouth='smirk'),
-    'surprise': dict(eyes='round', pupil=0.85, brow=(0.03, -6), mouth='o'),
-    'scared':   dict(eyes='round', pupil=0.5, brow=(0.026, -20), mouth='scream'),
-    'worried':  dict(eyes='round', pupil=0.95, brow=(0.012, -18), mouth='wavy'),
-    'sad':      dict(eyes='half', pupil=1.15, brow=(0.012, -22), mouth='frown'),
-    'angry':    dict(eyes='half', pupil=0.9, brow=(-0.022, 20), mouth='teeth'),
-    'bored':    dict(eyes='half', pupil=1.0, brow=(-0.005, 0), mouth='line'),
-    'sleepy':   dict(eyes='shut', mouth='line'),
+    # eyes: solid black ovals: dot, round (bigger, wide open), shine (big, with a shine), half (under a flat lid), mad / down (cut by a slanted lid),
+    #   cry (with tears), shy (with blushing cheeks); and arcs: shut, joy, wink (one eye). With whites=True, round and half are white with a pupil
+    # pupil: the size of the pupil, or of the whole eye when it's round. mouth: one of the mouths in _face
+    # brow: None or (height, tilt; + = angry, - = worried), and two more numbers if the other eyebrow is different
+    'calm':      dict(eyes='dot', mouth='smile'),
+    'happy':     dict(eyes='dot', mouth='grin'),
+    'laugh':     dict(eyes='joy', mouth='grin'),
+    'sly':       dict(eyes='half', pupil=1.0, brow=(-0.004, 12, 0.03, -4), mouth='smirk'),
+    'surprise':  dict(eyes='round', pupil=0.85, brow=(0.03, -6), mouth='o'),
+    'scared':    dict(eyes='round', pupil=0.5, brow=(0.02, -20), mouth='scream'),
+    'worried':   dict(eyes='dot', pupil=0.95, brow=(0.008, -18), mouth='wavy'),
+    'sad':       dict(eyes='down', pupil=1.15, brow=(0.012, -20), mouth='frown'),
+    'angry':     dict(eyes='mad', pupil=0.9, brow=(0.0, 20), mouth='teeth'),
+    'bored':     dict(eyes='half', pupil=1.0, mouth='line'),
+    'sleepy':    dict(eyes='shut', mouth='line'),
+    'excited':   dict(eyes='shine', brow=(0.034, -4), mouth='grin'),
+    'proud':     dict(eyes='shut', brow=(0.012, -4), mouth='smile'),
+    'wink':      dict(eyes='wink', mouth='smirk'),
+    'cheeky':    dict(eyes='wink', mouth='tongue'),
+    'shy':       dict(eyes='shy', brow=(0.012, -14), mouth='small'),
+    'pleading':  dict(eyes='shine', brow=(0.03, -20), mouth='pout'),
+    'crying':    dict(eyes='cry', brow=(0.012, -22), mouth='wail'),
+    'nervous':   dict(eyes='dot', brow=(0.012, -16), mouth='grimace'),
+    'confused':  dict(eyes='dot', brow=(-0.012, 8, 0.03, -8), mouth='crooked'),
+    'disgusted': dict(eyes='half', brow=(0.0, 12, 0.012, 4), mouth='yuck'),
+    'furious':   dict(eyes='mad', brow=(-0.004, 26), mouth='zigzag'),
+    'evil':      dict(eyes='mad', brow=(0.0, 22), mouth='toothy'),
+    'whistle':   dict(eyes='dot', brow=(0.016, 0), mouth='whistle'),
 }
 
 
@@ -101,7 +120,7 @@ def locks(colors, parent, ends, seed, n=26, width=0.13, thick=0.045, off=0.03, f
                 if p[2] < low:
                     break
                 path.append(p)
-            while path[-1][2] - 0.05 > low:                       # below the widest part it hangs, in front of or behind the shoulders
+            while path and path[-1][2] - 0.05 > low:                       # below the widest part it hangs, in front of or behind the shoulders
                 x, y, z = path[-1]
                 z -= 0.05
                 if z < 0.05:
@@ -138,6 +157,39 @@ def shade(c, k):
     return '#%02x%02x%02x' % tuple(max(0, min(255, round(x * k))) for x in v)
 
 
+def stroke(fn, w, thick, n=24):
+    """The outline of a line w wide that follows the height fn(u), u from -1 to 1, with round ends."""
+    mid = [(w / 2 * (2 * i / n - 1), fn(2 * i / n - 1)) for i in range(n + 1)]
+    up, dn = [], []
+    for i, (x, z) in enumerate(mid):
+        a, b = mid[max(0, i - 1)], mid[min(n, i + 1)]
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        t = thick / 2 * math.sqrt(max(0.12, 1 - abs(2 * i / n - 1) ** 8)) / math.hypot(dx, dz)
+        up.append((x - dz * t, z + dx * t))
+        dn.append((x + dz * t, z - dx * t))
+    return dn + up[::-1]
+
+
+def crescent(w, high, low, n=24):
+    """An open smile: its corners at height 0, its upper edge falls to -high in the middle and its lower edge to -low."""
+    u = [2 * i / n - 1 for i in range(n + 1)]
+    return [(w / 2 * q, -low * (1 - abs(q) ** 2.6)) for q in u] + [(w / 2 * q, -high * (1 - q * q)) for q in u[-2:0:-1]]
+
+
+def lidded(w, h, top, slope):
+    """An oval without what is above the line z = top + slope * x (an eyelid)."""
+    pts, out = oval(w, h, n=40), []
+    d = [z - top - slope * x for x, z in pts]
+    for i, (x, z) in enumerate(pts):
+        j = (i + 1) % len(pts)
+        if d[i] <= 0:
+            out.append((x, z))
+        if (d[i] <= 0) != (d[j] <= 0):
+            k = d[i] / (d[i] - d[j])
+            out.append((x + (pts[j][0] - x) * k, z + (pts[j][1] - z) * k))
+    return out
+
+
 def line(front, side, back):
     """Where the hair ends around the head: heights in front, at the ears and behind."""
     marks = [(0, front), (48, front), (72, side), (115, side), (150, back), (180, back)]
@@ -170,6 +222,9 @@ class Body:
         leg = [(0, sole, 0), (0.06, shoes, 1), (0.2, '#fbf7ee' if bare else shade(legs, 0.72), 1), (0.34 if bare else 0.235, legs, 0 if bare else 1)]
         if bare:
             leg.append((0.8, c1, 1))
+        if kind == 'racer':                                         # high black boots
+            sole = '#26262c'
+            leg = [(0, sole, 0), (0.07, shoes, 1), (0.43, shade(legs, 0.7), 1), (0.46, legs, 1)]
         for side, k in ((1, 'l'), (-1, 'r')):                      # facing -Y, the character's left hand is at +X
             hip = J['hip_' + k] = empty('hip', J['hips'], (side * U / 2, 0, 0))
             box((U - 0.006, U - 0.004, HIP), paint(leg, HIP), hip, (0, 0, -HIP / 2), r=0.02)
@@ -177,7 +232,12 @@ class Body:
             flat(oval(0.27, 0.15, a0=0, a1=180), sole, hip, (0, f, -HIP + 0.045))                       # the toe of the shoe
             for i in range(2):
                 flat([(-0.07, 0), (0.07, 0), (0.07, 0.013), (-0.07, 0.013)], sole, hip, (0, f - 0.001, -HIP + 0.128 + i * 0.022))
-            if not bare and kind not in ('suit', 'overall'):                                              # seam and pocket of the trousers
+            if kind == 'racer':                                      # laces, and the stripe inside the leg
+                for i in range(4):
+                    for tilt in (-24, 24):
+                        flat([(-0.065, -0.006), (0.065, -0.006), (0.065, 0.006), (-0.065, 0.006)], '#3d3d45', hip, (0, f - 0.002, -HIP + 0.17 + i * 0.045), (0, tilt, 0))
+                flat([(-0.007, 0), (0.007, 0), (0.007, 0.4), (-0.007, 0.4)], c2, hip, (-side * 0.15, f, -0.41))
+            elif not bare and kind not in ('suit', 'overall'):                                              # seam and pocket of the trousers
                 flat([(-0.004, 0), (0.004, 0), (0.004, 0.5), (-0.004, 0.5)], shade(legs, 1.35), hip, (side * 0.165, f, -0.53))
                 flat(arc(0.13, 0.05, 0.009), shade(legs, 1.35), hip, (side * 0.11, f, -0.1), (0, side * 24, 0))
         t = J['waist'] = empty('waist', J['hips'], (0, 0, 0))
@@ -189,6 +249,8 @@ class Body:
             arm = [(0, skin, 0), (0.14, c2 if kind == 'suit' else shade(sleeve, 0.78), 1), (0.2, sleeve, 1)]
         if kind == 'stripes':
             arm += [(0.66, c2, 1), (0.77, sleeve, 1), (0.88, c2, 1)]
+        if kind == 'racer':                                         # black gloves and a grey stripe
+            arm = [(0, '#0e0e11', 1), (0.15, sleeve, 1), (0.215, c2, 1), (0.275, sleeve, 1)]
         for side, k in ((1, 'l'), (-1, 'r')):
             sh = J['sh_' + k] = empty('shoulder', t, (side * 1.5 * U, 0, 1.5 * U))
             box((U - 0.006, U - 0.004, 2 * U), paint(arm, 2 * U), sh, (0, 0, -U / 2), r=0.02)
@@ -247,6 +309,11 @@ class Body:
                 draw([(0, 0), (x * 0.17, 0.43), (x * 0.25, 0.4), (x * 0.2, 0.26), (x * 0.24, 0.22)], shade(a, 1.5), 0, h - 0.44)
             for i in range(2):
                 draw(oval(0.035, 0.035), '#ffd257', 0, 0.24 - i * 0.12)
+        elif kind == 'racer':
+            torso([(0, a, 1), (0.2, shade(a, 0.7), 1), (0.215, a, 1)])
+            neck('#0e0e11', 0.17)
+            draw(rect(0.01, h - 0.1), shade(a, 0.55), 0, h / 2 - 0.05)
+            box((w - 0.03, 0.012, 0.27), mat('#4f8683', 0.85), t, (0, U / 2 + 0.003, h - 0.145), r=0.004)   # the panel on the back
         elif kind == 'apron':
             torso([(0, a, 1)])
             neck()
@@ -278,10 +345,15 @@ class Body:
     def _hair(self, h, kind, c):
         tones = [c, shade(c, 0.82), shade(c, 1.16)]
         cap = lambda e, off=0.022: shell(mat(shade(c, 0.75), 0.8), h, lambda az: e(az) + 0.05, off)
+        if kind == 'shaggy':                                        # a full mop with the tips open. In front it stops above the eyebrows
+            e = line(0.4, 0.17, 0.09)
+            cap(e)
+            locks(tones, h, e, self.name, n=22, width=0.16, thick=0.06, flick=0.055, rough=0.045, layers=3)
+            return
         hat = {'beanie', 'tophat', 'cap'} & set(self.spec.get('extra', []))
         if kind in ('messy', 'spikes', 'bob', 'long', 'flat', 'bun', 'puffs', 'curls'):
-            e = {'messy': line(0.36, 0.22, 0.1), 'spikes': line(0.37, 0.28, 0.16), 'bob': line(0.365, 0.03, 0.0), 'long': line(0.375, -0.02, -0.42),
-                 'flat': line(0.385, 0.27, 0.13), 'bun': line(0.385, 0.26, 0.12), 'puffs': line(0.39, 0.27, 0.14), 'curls': line(0.38, 0.22, 0.1)}[kind]
+            e = {'messy': line(0.36, 0.22, 0.1), 'spikes': line(0.41, 0.28, 0.16), 'bob': line(0.365, 0.03, 0.0), 'long': line(0.375, -0.02, -0.42),
+                 'flat': line(0.385, 0.27, 0.13), 'bun': line(0.385, 0.26, 0.12), 'puffs': line(0.425, 0.27, 0.14), 'curls': line(0.38, 0.22, 0.1)}[kind]
             cap(e)
         if hat and kind in ('messy', 'spikes', 'flat', 'curls'):
             locks(tones, h, e, self.name, off=0.012, thick=0.02, layers=1, rough=0.03)
@@ -319,31 +391,63 @@ class Body:
     def _face(self, h, s):
         F = self.F = empty('face', h, (0, -B - 0.003, 0))
         ink, white = mat('#15110f', 0.6), mat('#ffffff', 0.5)
-        self.eyes, self.pupils, self.brows = {k: [] for k in ('dot', 'round', 'half', 'shut', 'joy')}, [], []
-        for x in (0.088, -0.088):
+        whites = self.whites = s.get('whites', False)
+        kinds = ('dot', 'round', 'shine', 'half', 'mad', 'down', 'cry', 'shy', 'wink', 'shut', 'joy')
+        self.eyes, self.pupils, self.brows = {k: [] for k in kinds}, [], []
+        for x in (0.082, -0.082):
             o = math.copysign(1, x)
 
-            def eye(kind):
+            def eye(kind, lash=None):
                 e = empty('eye_' + kind, F, (x, 0, 0.268))
                 self.eyes[kind].append(e)
-                if s.get('lashes') and kind != 'joy':
-                    z = {'dot': 0.034, 'round': 0.062, 'half': 0.012, 'shut': -0.012}[kind]
+                if s.get('lashes') and lash:
                     for i in (0, 1):
-                        flat([(-0.007, 0), (0.007, 0), (0, 0.04)], ink, e, (o * ((0.008 if kind == 'dot' else 0.038) + i * 0.013), 0.0004, z - i * 0.016), (0, o * (34 + 24 * i), 0))
+                        flat([(-0.007, 0), (0.007, 0), (0, 0.04)], ink, e, (o * (lash[0] + i * 0.012), 0.0004, lash[1] - i * 0.016), (0, o * (34 + 24 * i), 0))
                 return e
-            flat(oval(0.042, 0.1), ink, eye('dot'))
-            for kind, a0 in (('round', 0), ('half', 180)):
-                e = eye(kind)
-                flat(oval(0.158, 0.158, a0=a0, a1=360), ink, e, (0, 0, 0.018 if a0 else 0))
-                flat(oval(0.134, 0.134, a0=a0, a1=360), white, e, (0, -0.0012, 0.01 if a0 else 0))
-                if a0:
-                    flat([(-0.086, 0), (0.086, 0), (0.086, 0.016), (-0.086, 0.016)], ink, e, (0, -0.0036, 0.006))
-                p = flat(oval(0.05, 0.05), ink, e, (0, -0.0024, 0))
-                self.pupils.append((p, -0.024 if a0 else 0.0, kind))
-            flat(arc(0.105, 0.018, 0.016), ink, eye('shut'))
-            flat(arc(0.105, -0.05, 0.018), ink, eye('joy'))
-            b = flat([(-0.06, -0.008), (0.06, -0.008), (0.06, 0.008), (-0.06, 0.008)], mat(s.get('brows', '#15110f'), 0.6), F, (x, -0.003, 0.365))
+            self.solid_eye(eye('dot', (0.014, 0.04)), 0.06, 0.118)
+            self.solid_eye(eye('shine', (0.02, 0.05)), 0.084, 0.15, glossy=True)
+            if whites:
+                for kind, a0 in (('round', 0), ('half', 180)):
+                    e = eye(kind, (0.038, 0.012 if a0 else 0.062))
+                    flat(oval(0.158, 0.158, a0=a0, a1=360), ink, e, (0, 0, 0.018 if a0 else 0))
+                    flat(oval(0.134, 0.134, a0=a0, a1=360), white, e, (0, -0.0012, 0.01 if a0 else 0))
+                    if a0:
+                        flat([(-0.086, 0), (0.086, 0), (0.086, 0.016), (-0.086, 0.016)], ink, e, (0, -0.0036, 0.006))
+                    p = flat(oval(0.05, 0.05), ink, e, (0, -0.0024, 0))
+                    self.pupils.append((p, -0.024 if a0 else 0.0, kind))
+            else:
+                self.solid_eye(eye('round', (0.018, 0.05)), 0.078, 0.148)
+                e = eye('half', (0.026, 0.01))
+                self.solid_eye(e, 0.066, 0.118, lid=(0.012, 0))
+                flat([(-0.042, 0), (0.042, 0), (0.042, 0.014), (-0.042, 0.014)], ink, e, (0, -0.001, 0.008))
+            self.solid_eye(eye('mad', (0.026, 0.016)), 0.066, 0.118, lid=(0.02, o * 0.45))
+            self.solid_eye(eye('down', (0.024, 0.002)), 0.066, 0.118, lid=(0.022, o * -0.45))
+            e = eye('cry', (0.024, 0.002))
+            self.solid_eye(e, 0.066, 0.118, lid=(0.022, o * -0.45))
+            blue, pale = mat('#4fb4f0', 0.4), mat('#c4e9ff', 0.4)
+            flat([(-0.017, 0), (0.017, 0)] + [(a, b - 0.13) for a, b in oval(0.046, 0.05, a0=0, a1=-180)], blue, e, (o * 0.034, -0.002, -0.03))
+            flat(oval(0.009, 0.05), pale, e, (o * 0.034 - 0.009, -0.003, -0.119))
+            e = eye('shy', (0.014, 0.04))
+            self.solid_eye(e, 0.06, 0.118)
+            for i in range(3):                                      # blushing cheeks
+                flat(oval(0.011, 0.046, n=14), mat('#f0607a', 0.7), e, (o * 0.045 + (i - 1) * 0.022, 0, -0.106), (0, 24, 0))
+            e = eye('wink', (0.014, 0.04) if o < 0 else None)
+            if o < 0:
+                self.solid_eye(e, 0.06, 0.118)
+            else:
+                flat(arc(0.105, -0.04, 0.02), ink, e)
+            flat(arc(0.1, 0.03, 0.019), ink, eye('shut', (0.036, -0.004)))
+            flat(arc(0.105, -0.055, 0.02), ink, eye('joy'))
+            brow = [(-0.056, -0.012), (0.0, -0.002), (0.056, -0.008), (0.05, 0.002), (0.0, 0.014), (-0.056, 0.012)]     # thick by the nose, thin outside
+            b = flat([(o * a, z) for a, z in brow], mat(s.get('brows', '#15110f'), 0.6), F, (x, -0.003, 0.365))
             self.brows.append((b, o))
+        if s.get('freckles'):                                       # three dots on each cheek, following the curve of the head
+            skin = mat(shade(s['skin'], 0.45), 0.7)
+            front = lambda x, z: -B * (1 - (x / A) ** 4 - ((z - C) / C) ** 4) ** 0.25
+            for x, z in ((0.137, 0.166), (0.17, 0.146), (0.14, 0.126)):
+                turn = math.degrees(math.atan2(front(x + 0.005, z) - front(x - 0.005, z), 0.01))
+                for side in (1, -1):
+                    flat(oval(0.019, 0.019, n=14), skin, h, (side * x, front(x, z) - 0.004, z), (0, 0, side * turn), name='freckle')
         m = self.mouths = {}
         red, tongue = mat('#6b1a1f', 0.6), mat('#e8626c', 0.6)
 
@@ -352,36 +456,70 @@ class Body:
             for i, (pts, c, dx, dz) in enumerate(parts):
                 flat(pts, c, e, (dx, -0.0012 * i, dz))
             m[name] = e
-        mouth('smile', (arc(0.19, 0.062, 0.015), ink, 0, 0.01))
-        mouth('smirk', (arc(0.12, 0.026, 0.015), ink, 0.03, 0))
-        mouth('frown', (arc(0.13, -0.04, 0.015), ink, 0, 0))
-        mouth('line', (arc(0.1, 0.002, 0.014), ink, 0, 0))
-        mouth('wavy', (arc(0.052, -0.02, 0.013), ink, -0.045, 0), (arc(0.052, 0.02, 0.013), ink, 0.0, 0.0), (arc(0.052, -0.02, 0.013), ink, 0.045, 0))
-        mouth('grin', (oval(0.2, 0.18, a0=180, a1=360), ink, 0, 0.055), (oval(0.174, 0.152, a0=180, a1=360), red, 0, 0.045), (oval(0.1, 0.05, a0=180, a1=360), tongue, 0, 0.0),
-              ([(-0.084, 0), (0.084, 0), (0.078, -0.026), (-0.078, -0.026)], white, 0, 0.045))
-        mouth('o', (oval(0.07, 0.082), ink, 0, 0), (oval(0.044, 0.054), red, 0, 0))
-        mouth('scream', (oval(0.135, 0.125), ink, 0, 0), (oval(0.11, 0.1), red, 0, 0), (oval(0.07, 0.034), tongue, 0, -0.028))
-        mouth('teeth', ([(-0.08, -0.03), (0.08, -0.03), (0.08, 0.03), (-0.08, 0.03)], ink, 0, 0), ([(-0.07, -0.02), (0.07, -0.02), (0.07, 0.02), (-0.07, 0.02)], white, 0, 0),
-              *[([(-0.0025, -0.02), (0.0025, -0.02), (0.0025, 0.02), (-0.0025, 0.02)], ink, i * 0.035, 0) for i in (-1, 0, 1)])
-        mouth('talk', (oval(0.12, 0.1), ink, 0, 0), (oval(0.096, 0.078), red, 0, 0), (oval(0.06, 0.028), tongue, 0, -0.02))
+        rect = lambda w, h: [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+        block = lambda w, h, r: [(sx * (w / 2 - r) + r * math.cos(math.radians(q)), sz * (h / 2 - r) + r * math.sin(math.radians(q)))
+                                 for sx, sz, q0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for q in range(q0, q0 + 91, 18)]
+        # the lines
+        smile = lambda w, h: stroke(lambda u: h * (abs(u) ** 2.4 - 0.5), w, 0.02)
+        mouth('smile', (smile(0.21, 0.088), ink, 0, 0.012))
+        mouth('small', (arc(0.09, 0.034, 0.018), ink, 0, 0))
+        mouth('smirk', (stroke(lambda u: 0.02 * u + 0.024 * u * u + 0.014 * max(0, u) ** 3, 0.17, 0.02), ink, 0.012, -0.01))
+        mouth('frown', (arc(0.16, -0.06, 0.02), ink, 0, -0.008))
+        mouth('pout', (arc(0.08, -0.028, 0.019), ink, 0, 0))
+        mouth('line', (stroke(lambda u: 0, 0.13, 0.019), ink, 0, 0))
+        mouth('crooked', (stroke(lambda u: 0.016 * u + 0.013 * math.sin(u * 4.2), 0.16, 0.02), ink, 0, 0))
+        mouth('wavy', (stroke(lambda u: 0.012 * math.cos(u * 3 * math.pi), 0.17, 0.018, n=48), ink, 0, 0))
+        zig = [(-0.105 + 0.03 * i, 0.02 if i % 2 else -0.02) for i in range(8)]
+        mouth('zigzag', ([(x, z - 0.013) for x, z in zig] + [(x, z + 0.013) for x, z in zig[::-1]], ink, 0, 0))
+        mouth('whistle', (oval(0.056, 0.064), ink, 0.02, 0))
+        # the open ones
+        mouth('grin', (crescent(0.24, 0.004, 0.142), ink, 0, 0.066), (crescent(0.2, 0.0, 0.112), red, 0, 0.054), (oval(0.1, 0.05), tongue, 0, -0.028),
+              ([(-0.092, 0), (0.092, 0), (0.078, -0.029), (-0.078, -0.029)], white, 0, 0.0535))
+        mouth('toothy', (crescent(0.26, 0.032, 0.13), ink, 0, 0.066), (crescent(0.214, 0.036, 0.106), white, 0, 0.054),
+              *[([(x - 0.0025, -0.106 * (1 - abs(x / 0.107) ** 2.6)), (x + 0.0025, -0.106 * (1 - abs(x / 0.107) ** 2.6)),
+                  (x + 0.0025, -0.036 * (1 - (x / 0.107) ** 2)), (x - 0.0025, -0.036 * (1 - (x / 0.107) ** 2))], ink, 0, 0.054) for x in (-0.084, -0.056, -0.028, 0, 0.028, 0.056, 0.084)])
+        mouth('o', (oval(0.074, 0.09), ink, 0, 0), (oval(0.044, 0.056), red, 0, -0.004))
+        mouth('scream', (oval(0.15, 0.135), ink, 0, 0), (oval(0.12, 0.105), red, 0, 0), (oval(0.076, 0.038), tongue, 0, -0.03))
+        mouth('wail', (oval(0.16, 0.17, a0=0, a1=180), ink, 0, -0.048), (oval(0.126, 0.13, a0=0, a1=180), red, 0, -0.036), (oval(0.086, 0.054, a0=0, a1=180), tongue, 0, -0.036))
+        for name, w, h, n in (('teeth', 0.17, 0.066, 2), ('grimace', 0.22, 0.08, 3)):
+            mouth(name, (block(w, h, 0.02), ink, 0, 0), (block(w - 0.026, h - 0.026, 0.01), white, 0, 0), (rect(w - 0.026, 0.005), ink, 0, 0),
+                  *[(rect(0.005, h - 0.026), ink, i * (w - 0.026) / (2 * n), 0) for i in range(1 - n, n)])
+        lick = lambda w, h: [(w / 2, 0)] + [(a, b - h + w / 2) for a, b in oval(w, w, a0=0, a1=-180)] + [(-w / 2, 0)]
+        mouth('tongue', (lick(0.074, 0.084), ink, 0.03, -0.014), (lick(0.05, 0.07), tongue, 0.03, -0.014), (rect(0.005, 0.034), mat('#b8434e', 0.6), 0.03, -0.042), (smile(0.2, 0.066), ink, 0, 0.012))
+        mouth('yuck', (lick(0.066, 0.074), ink, 0.024, 0.014), (lick(0.044, 0.061), tongue, 0.024, 0.014), (arc(0.16, -0.036, 0.02), ink, 0, 0.004))
+        mouth('talk', (oval(0.13, 0.108), ink, 0, 0), (oval(0.1, 0.08), red, 0, 0), (oval(0.064, 0.03), tongue, 0, -0.02))
+
+    def solid_eye(self, e, w, h, lid=None, glossy=None):
+        """A black oval eye, w wide and h high. lid: (height, slope) of the eyelid that cuts it. glossy: with a shine (by default, what the character says)."""
+        flat(lidded(w, h, *lid) if lid else oval(w, h), mat('#15110f', 0.6), e)
+        if self.spec.get('glossy') if glossy is None else glossy:
+            white = mat('#ffffff', 0.5)
+            flat(oval(w * 0.32, h * (0.12 if lid else 0.2)), white, e, (w * 0.1, -0.002, lid[0] - h * 0.13 if lid else h * 0.28), (0, 14, 0))
+            rim = [(w * 0.4 * math.cos(math.radians(q)), h * 0.41 * math.sin(math.radians(q))) for q in range(190, 251, 6)]
+            thin = [(x + w * 0.09 * math.sin(math.pi * i / 10), y + h * 0.03 * math.sin(math.pi * i / 10)) for i, (x, y) in enumerate(rim)]
+            flat(rim + thin[-2:0:-1], white, e, (0, -0.002, 0))
 
     def face(self, eyes, mouth, pupil=1.0, brow=None, look=(0, 0), blink=False, open_=None, k=1.0):
         """Sets the face. k: the little pop when it changes. open_: how open the talking mouth is (None = not talking)."""
-        kind = 'shut' if blink and eyes != 'joy' else eyes
+        if self.whites and eyes in ('mad', 'down'):
+            eyes = 'half'
+        kind = 'shut' if blink and eyes not in ('joy', 'wink', 'cry', 'shy') else eyes
         off = (1e-4,) * 3
         for name, pair in self.eyes.items():
             for e in pair:
-                e.scale = (k, 1, k) if name == kind else off
-                if name == 'dot':
-                    e.delta_location.x, e.delta_location.z = look[0] * 0.016, look[1] * 0.012
+                q = k * (0.4 + 0.7 * pupil) if name == 'round' and not self.whites else k
+                e.scale = (q, 1, q) if name == kind else off
+                if name not in ('shut', 'joy') and not (self.whites and name in ('round', 'half')):   # solid eyes look by moving
+                    e.delta_location.x, e.delta_location.z = look[0] * 0.016, look[1] * (0.004 if name in ('half', 'mad', 'down', 'cry') else 0.012)
         for p, z, _ in self.pupils:
             p.location.x, p.location.z = look[0] * 0.036, z + look[1] * (0.034 if z == 0 else 0.008)
             p.scale = (pupil, 1, pupil)
         for b, side in self.brows:
             b.scale = off if brow is None else (1, 1, 1)
             if brow:
-                b.location.z = 0.374 + brow[0] - (0.052 if eyes == 'half' else 0)
-                b.rotation_euler.y = math.radians(-brow[1] * side)
+                high, tilt = brow[2:] if len(brow) > 2 and side < 0 else brow[:2]
+                b.location.z = 0.374 + high - (0.044 if eyes in ('half', 'mad', 'down', 'cry') else 0)
+                b.rotation_euler.y = math.radians(-tilt * side)
         show = 'talk' if open_ is not None and open_ > 0.12 else mouth
         for name, o in self.mouths.items():
             o.scale = off if name != show else (k, 1, k) if show != 'talk' else (0.75 + 0.3 * open_, 1, 0.35 + 0.85 * open_)
@@ -397,6 +535,31 @@ def extra(name):
         EXTRAS[name] = fn
         return fn
     return add
+
+
+def tuft(parent, points, width, color, name='tuft'):
+    """One loose lock of hair along some points: wide in the middle and pointed at the end."""
+    v, f, n = [], [], len(points)
+    for i, (x, y, z) in enumerate(points):
+        u = i / (n - 1)
+        a = width / 2 * min(1, 0.55 + 1.6 * u) * (1 - u ** 3) + 0.002
+        v += [(x - a, y, z), (x, y - a * 0.6, z), (x + a, y, z), (x, y + a * 0.6, z)]
+    for i in range(n - 1):
+        for j in range(4):
+            p, q = i * 4 + j, i * 4 + (j + 1) % 4
+            f.append((p, q, q + 4, p + 4))
+    f += [(3, 2, 1, 0), tuple(range(4 * n - 4, 4 * n))]
+    return obj(_mesh(name, v, f, False), mat(color, 0.6), parent)
+
+
+@extra('sirius')
+def _sirius(b, head, torso):
+    """Sirius: a yellow streak and two tufts on top. His face is the same as everybody's."""
+    c = b.spec['hair'][1]
+    for side, high, lean in ((-1, 0.2, 0.17), (1, 0.23, 0.1)):       # the tufts
+        tuft(head, [(side * (0.015 + lean * (k / 7) ** 1.6), 0.02, HEAD_H + 0.04 + high * math.sin(k / 7 * 1.9)) for k in range(8)], 0.075, shade(c, 1.05))
+    for az0, az1, q0, q1, wide in ((14, 34, 38, 64, 0.085), (3, 5, 42, 60, 0.04)):   # the yellow streak
+        tuft(head, [on_head(az0 + (az1 - az0) * k / 7, q0 + (q1 - q0) * k / 7, 0.125) for k in range(8)], wide, '#f4dc16', 'streak')
 
 
 @extra('glasses')
